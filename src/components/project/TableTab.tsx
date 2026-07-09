@@ -13,22 +13,26 @@ import { CsvImportModal } from "./CsvImportModal";
 import { ColumnBadge } from "./ColumnBadge";
 import { Popover } from "./Popover";
 import { addGroup, bulkDeleteTasks, bulkUpdateTaskField } from "@/lib/actions";
+import { computeColumnWidths } from "@/lib/column-width";
 import { computeDaysLeft, computeHealth } from "@/lib/derived";
 import { STATUS_KEY, DUE_DATE_KEY } from "@/lib/template";
 import { exportTasksToCsv } from "@/lib/csv";
 import type { CellValue } from "./types";
 import type { Dispatch, SetStateAction } from "react";
+import { THEMES, type ThemeTokens } from "@/lib/theme";
 
 export function TableTab({
   project,
   initialColumns,
   tasks,
   setTasks,
+  theme = THEMES.neutral,
 }: {
   project: Project;
   initialColumns: Column[];
   tasks: Task[];
   setTasks: Dispatch<SetStateAction<Task[]>>;
+  theme?: ThemeTokens;
 }) {
   const router = useRouter();
   const [sort, setSort] = useState<SortState>(null);
@@ -40,6 +44,11 @@ export function TableTab({
   const visibleColumns = useMemo(
     () => [...initialColumns].filter((c) => c.visible).sort((a, b) => a.order - b.order),
     [initialColumns]
+  );
+
+  const columnWidths = useMemo(
+    () => computeColumnWidths(visibleColumns, tasks),
+    [visibleColumns, tasks]
   );
 
   function refreshStructure() {
@@ -202,7 +211,7 @@ export function TableTab({
           <FilterBar columns={visibleColumns} filters={filters} onChange={setFilters} />
         )}
         <div className="flex items-center gap-2">
-          <ManageColumnsPanel projectId={project.id} columns={initialColumns} onChange={refreshStructure} />
+          <ManageColumnsPanel projectId={project.id} columns={initialColumns} onChange={refreshStructure} theme={theme} />
           <CsvImportModal
             projectId={project.id}
             columns={visibleColumns}
@@ -219,16 +228,17 @@ export function TableTab({
       </div>
 
       {groups.length === 0 && tasks.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-neutral-300 py-12 text-center text-sm text-neutral-400">
+        <div className={`rounded-2xl border border-dashed py-12 text-center text-sm ${theme.surfaceBorder} ${theme.textMuted}`}>
           No groups yet. Add one to start adding tasks.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
+        <div className={`overflow-x-auto rounded-xl border ${theme.surfaceBorder} ${theme.surfaceBg}`}>
           {/* Single scroll container: header + all rows share one horizontal scroll,
               so columns stay aligned and extra columns scroll here (not the page). */}
           <div className="min-w-max">
             <TableHeader
               columns={visibleColumns}
+              columnWidths={columnWidths}
               sort={sort}
               onSortChange={handleSortChange}
               allSelected={allSelected}
@@ -243,6 +253,8 @@ export function TableTab({
                 groupName={groupName}
                 tasks={tasksByGroup.get(groupName) ?? []}
                 columns={visibleColumns}
+                columnWidths={columnWidths}
+                theme={theme}
                 selected={selected}
                 onToggleSelect={toggleSelect}
                 onLocalUpdate={handleLocalUpdate}
@@ -270,7 +282,7 @@ export function TableTab({
             />
             <button
               onClick={handleAddGroup}
-              className="rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-neutral-700"
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium ${theme.accentBg} ${theme.accentBgHover} ${theme.accentText}`}
             >
               Add
             </button>

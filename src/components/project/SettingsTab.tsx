@@ -9,15 +9,19 @@ import { COLOR_CHOICES } from "@/lib/colors";
 import { STATUS_KEY } from "@/lib/template";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 import { deleteProject, updateColumn, updateProject } from "@/lib/actions";
+import { THEMES, type ProjectTheme, type ThemeTokens } from "@/lib/theme";
 
 export function SettingsTab({
   project,
   columns,
+  theme = THEMES.neutral,
 }: {
   project: Project;
   columns: Column[];
+  theme?: ThemeTokens;
 }) {
   const router = useRouter();
+  const [savingTheme, setSavingTheme] = useState(false);
 
   const [name, setName] = useState(project.name);
   const [description, setDescription] = useState(project.description ?? "");
@@ -50,6 +54,17 @@ export function SettingsTab({
     project.kanbanCardFields ?? DEFAULT_CARD_FIELDS
   );
   const [savingCardFields, setSavingCardFields] = useState(false);
+
+  async function handleSetTheme(next: ProjectTheme) {
+    setSavingTheme(true);
+    try {
+      await updateProject(project.id, { theme: next });
+      toast.success("Theme updated");
+      router.refresh();
+    } finally {
+      setSavingTheme(false);
+    }
+  }
 
   async function handleSaveProject() {
     if (!name.trim()) return;
@@ -175,31 +190,31 @@ export function SettingsTab({
   return (
     <div className="flex max-w-2xl flex-col gap-6">
       {/* Project details */}
-      <section className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-4 text-sm font-semibold text-neutral-800">Project details</h3>
+      <section className={`rounded-2xl border p-5 shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
+        <h3 className={`mb-4 text-sm font-semibold ${theme.textPrimary}`}>Project details</h3>
         <div className="flex flex-col gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-neutral-600">Project name</label>
+            <label className={`mb-1 block text-xs font-medium ${theme.textMuted}`}>Project name</label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
+              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none ${theme.surfaceBorder} bg-transparent ${theme.textPrimary} focus:ring-2 focus:ring-neutral-200`}
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-neutral-600">Description</label>
+            <label className={`mb-1 block text-xs font-medium ${theme.textMuted}`}>Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full resize-none rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
+              className={`w-full resize-none rounded-lg border px-3 py-2 text-sm outline-none ${theme.surfaceBorder} bg-transparent ${theme.textPrimary} focus:ring-2 focus:ring-neutral-200`}
             />
           </div>
           <div>
             <button
               onClick={handleSaveProject}
               disabled={savingProject || !name.trim()}
-              className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:opacity-50"
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50 ${theme.accentBg} ${theme.accentBgHover} ${theme.accentText}`}
             >
               {savingProject ? "Saving..." : "Save changes"}
             </button>
@@ -207,18 +222,48 @@ export function SettingsTab({
         </div>
       </section>
 
-      {/* Team */}
-      <section className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
+      {/* Appearance */}
+      <section className={`rounded-2xl border p-5 shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
         <div className="mb-1 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-neutral-800">Team</h3>
-          {savingMembers && <span className="text-xs text-neutral-400">Saving…</span>}
+          <h3 className={`text-sm font-semibold ${theme.textPrimary}`}>Appearance</h3>
+          {savingTheme && <span className={`text-xs ${theme.textMuted}`}>Saving…</span>}
         </div>
-        <p className="mb-4 text-xs text-neutral-500">
+        <p className={`mb-4 text-xs ${theme.textMuted}`}>
+          Pick a color theme for this project. It applies to buttons, tabs, and the Kanban board.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {(Object.keys(THEMES) as ProjectTheme[]).map((key) => {
+            const t = THEMES[key];
+            const active = (project.theme ?? "neutral") === key;
+            return (
+              <button
+                key={key}
+                onClick={() => handleSetTheme(key)}
+                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition ${
+                  active ? `${t.tabActiveBorder} ${theme.surfaceBg}` : `${theme.surfaceBorder} ${theme.surfaceBg} hover:opacity-80`
+                }`}
+              >
+                <span className={`h-4 w-4 rounded-full ${t.swatch}`} />
+                <span className={theme.textPrimary}>{t.label}</span>
+                {active && <Check className="h-3.5 w-3.5" />}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className={`rounded-2xl border p-5 shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
+        <div className="mb-1 flex items-center justify-between">
+          <h3 className={`text-sm font-semibold ${theme.textPrimary}`}>Team</h3>
+          {savingMembers && <span className={`text-xs ${theme.textMuted}`}>Saving…</span>}
+        </div>
+        <p className={`mb-4 text-xs ${theme.textMuted}`}>
           People who can be assigned to tasks. Edit a name, pick a color, or remove someone.
         </p>
 
         {!assigneeColumn ? (
-          <p className="text-sm text-neutral-400">
+          <p className={`text-sm ${theme.textMuted}`}>
             This project has no Assignee column. Add a multi-select column named &quot;Assignee&quot; from the
             table&apos;s Manage columns panel.
           </p>
@@ -268,7 +313,7 @@ export function SettingsTab({
               <button
                 onClick={addMember}
                 disabled={!newMember.trim()}
-                className="flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:opacity-50"
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition disabled:opacity-50 ${theme.accentBg} ${theme.accentBgHover} ${theme.accentText}`}
               >
                 <Plus className="h-4 w-4" /> Add
               </button>
@@ -278,18 +323,18 @@ export function SettingsTab({
       </section>
 
       {/* Kanban board */}
-      <section className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
+      <section className={`rounded-2xl border p-5 shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
         <div className="mb-1 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-neutral-800">Kanban board</h3>
-          {(savingStatuses || savingCardFields) && <span className="text-xs text-neutral-400">Saving…</span>}
+          <h3 className={`text-sm font-semibold ${theme.textPrimary}`}>Kanban board</h3>
+          {(savingStatuses || savingCardFields) && <span className={`text-xs ${theme.textMuted}`}>Saving…</span>}
         </div>
-        <p className="mb-4 text-xs text-neutral-500">
+        <p className={`mb-4 text-xs ${theme.textMuted}`}>
           Columns on the Kanban board come from the Status field. Recolor, rename, reorder, add, or
           remove columns here.
         </p>
 
         {!statusColumn ? (
-          <p className="text-sm text-neutral-400">
+          <p className={`text-sm ${theme.textMuted}`}>
             This project has no Status column, so it has no Kanban board.
           </p>
         ) : (
@@ -354,19 +399,19 @@ export function SettingsTab({
               <button
                 onClick={addStatus}
                 disabled={!newStatus.trim()}
-                className="flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:opacity-50"
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition disabled:opacity-50 ${theme.accentBg} ${theme.accentBgHover} ${theme.accentText}`}
               >
                 <Plus className="h-4 w-4" /> Add
               </button>
             </div>
 
-            <div className="mt-4 border-t border-neutral-100 pt-4">
-              <div className="mb-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
+            <div className={`mt-4 border-t pt-4 ${theme.surfaceBorder}`}>
+              <div className={`mb-2 text-xs font-medium uppercase tracking-wide ${theme.textMuted}`}>
                 Show on cards
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
                 {CARD_FIELD_OPTIONS.map((f) => (
-                  <label key={f.key} className="flex items-center gap-1.5 text-sm text-neutral-700">
+                  <label key={f.key} className={`flex items-center gap-1.5 text-sm ${theme.textPrimary}`}>
                     <input
                       type="checkbox"
                       checked={cardFields.includes(f.key)}
@@ -403,6 +448,7 @@ export function SettingsTab({
           confirmText={`Delete ${project.name}`}
           onConfirm={handleDeleteConfirmed}
           onClose={() => setConfirmingDelete(false)}
+          theme={theme}
         />
       )}
     </div>

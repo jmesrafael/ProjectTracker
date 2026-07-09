@@ -8,6 +8,7 @@ export type SortState = { key: string; dir: "asc" | "desc" } | null;
 
 export function TableHeader({
   columns,
+  columnWidths,
   sort,
   onSortChange,
   allSelected,
@@ -15,6 +16,7 @@ export function TableHeader({
   onToggleAll,
 }: {
   columns: Column[];
+  columnWidths: Record<string, number>;
   sort: SortState;
   onSortChange: (key: string) => void;
   allSelected: boolean;
@@ -50,7 +52,8 @@ export function TableHeader({
         <button
           key={col.id}
           onClick={() => onSortChange(col.key)}
-          className="flex w-44 shrink-0 items-center justify-between gap-1 border-r border-neutral-100 px-3 py-2 text-left hover:bg-neutral-100 last:border-r-0"
+          style={{ width: columnWidths[col.key] }}
+          className="flex shrink-0 items-center justify-between gap-1 border-r border-neutral-100 px-3 py-2 text-left hover:bg-neutral-100 last:border-r-0"
         >
           <span className="truncate">{col.label}</span>
           {icon(col.key)}

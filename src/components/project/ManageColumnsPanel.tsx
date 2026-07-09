@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import type { Column, ColumnType, SelectOption } from "@/lib/db/schema";
 import { createColumn, deleteColumn, reorderColumns, updateColumn } from "@/lib/actions";
 import { COLOR_CHOICES } from "@/lib/colors";
+import { THEMES, type ThemeTokens } from "@/lib/theme";
 
 const COLUMN_TYPES: { value: ColumnType; label: string }[] = [
   { value: "text", label: "Text" },
@@ -22,10 +23,12 @@ export function ManageColumnsPanel({
   projectId,
   columns,
   onChange,
+  theme = THEMES.neutral,
 }: {
   projectId: string;
   columns: Column[];
   onChange: () => void;
+  theme?: ThemeTokens;
 }) {
   const [open, setOpen] = useState(false);
   const [newLabel, setNewLabel] = useState("");
@@ -84,17 +87,17 @@ export function ManageColumnsPanel({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-sm text-neutral-600 transition hover:bg-neutral-50"
+        className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition hover:opacity-80 ${theme.surfaceBorder} ${theme.surfaceBg} ${theme.textMuted}`}
       >
         <Settings2 className="h-3.5 w-3.5" /> Manage columns
       </button>
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
-              <h2 className="text-base font-semibold text-neutral-900">Manage Columns</h2>
-              <button onClick={() => setOpen(false)} className="text-neutral-400 hover:text-neutral-700">
+          <div className={`flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl shadow-xl ${theme.surfaceBg}`}>
+            <div className={`flex items-center justify-between border-b px-5 py-4 ${theme.surfaceBorder}`}>
+              <h2 className={`text-base font-semibold ${theme.textPrimary}`}>Manage Columns</h2>
+              <button onClick={() => setOpen(false)} className={`${theme.textMuted} hover:opacity-70`}>
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -197,7 +200,7 @@ export function ManageColumnsPanel({
                   <button
                     onClick={handleAddColumn}
                     disabled={!newLabel.trim()}
-                    className="mt-1 flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:opacity-50"
+                    className={`mt-1 flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition disabled:opacity-50 ${theme.accentBg} ${theme.accentBgHover} ${theme.accentText}`}
                   >
                     <Plus className="h-4 w-4" /> Add Column
                   </button>

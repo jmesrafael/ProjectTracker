@@ -15,6 +15,7 @@ import { ColumnBadge } from "./ColumnBadge";
 import { computeHealth, isDoneStatus } from "@/lib/derived";
 import { STATUS_KEY, DUE_DATE_KEY } from "@/lib/template";
 import { taskCompletionPercent } from "@/lib/task-metrics";
+import { THEMES, type ThemeTokens } from "@/lib/theme";
 
 const CATEGORICAL = ["#2a78d6", "#1baf7a", "#eda100", "#008300", "#4a3aa7", "#e34948", "#e87ba4", "#eb6834"];
 
@@ -53,7 +54,15 @@ function ownersOfTask(task: Task, ownerColumn: Column): string[] {
   return [];
 }
 
-export function AnalyticsTab({ columns, tasks }: { columns: Column[]; tasks: Task[] }) {
+export function AnalyticsTab({
+  columns,
+  tasks,
+  theme = THEMES.neutral,
+}: {
+  columns: Column[];
+  tasks: Task[];
+  theme?: ThemeTokens;
+}) {
   const ownerColumn =
     columns.find((c) => c.key === "assignee" || c.key === "owner") ??
     columns.find((c) => c.type === "multi_select") ??
@@ -132,17 +141,17 @@ export function AnalyticsTab({ columns, tasks }: { columns: Column[]; tasks: Tas
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         {summary.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
-            <div className="mb-1 text-xs font-medium uppercase tracking-wide text-neutral-400">{s.label}</div>
-            <div className="text-2xl font-semibold text-neutral-900">{s.value}</div>
+          <div key={s.label} className={`rounded-2xl border p-4 shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
+            <div className={`mb-1 text-xs font-medium uppercase tracking-wide ${theme.textMuted}`}>{s.label}</div>
+            <div className={`text-2xl font-semibold ${theme.textPrimary}`}>{s.value}</div>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {statusColumn && (
-          <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
-            <h3 className="mb-3 text-sm font-medium text-neutral-700">Task Count by Status</h3>
+          <div className={`rounded-2xl border p-4 shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
+            <h3 className={`mb-3 text-sm font-medium ${theme.textPrimary}`}>Task Count by Status</h3>
             {total === 0 ? (
               <EmptyChart />
             ) : (
@@ -164,8 +173,8 @@ export function AnalyticsTab({ columns, tasks }: { columns: Column[]; tasks: Tas
         )}
 
         {ownerColumn && (
-          <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
-            <h3 className="mb-3 text-sm font-medium text-neutral-700">Completion % by Assignee</h3>
+          <div className={`rounded-2xl border p-4 shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
+            <h3 className={`mb-3 text-sm font-medium ${theme.textPrimary}`}>Completion % by Assignee</h3>
             {ownerCompletionData.length === 0 ? (
               <EmptyChart />
             ) : (
@@ -187,8 +196,8 @@ export function AnalyticsTab({ columns, tasks }: { columns: Column[]; tasks: Tas
         )}
 
         {ownerColumn && (
-          <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm lg:col-span-2">
-            <h3 className="mb-3 text-sm font-medium text-neutral-700">Overdue Tasks by Assignee</h3>
+          <div className={`rounded-2xl border p-4 shadow-sm lg:col-span-2 ${theme.surfaceBorder} ${theme.surfaceBg}`}>
+            <h3 className={`mb-3 text-sm font-medium ${theme.textPrimary}`}>Overdue Tasks by Assignee</h3>
             {ownerOverdueData.length === 0 ? (
               <EmptyChart />
             ) : (
@@ -207,8 +216,8 @@ export function AnalyticsTab({ columns, tasks }: { columns: Column[]; tasks: Tas
       </div>
 
       {ownerColumn && (
-        <div className="rounded-2xl border border-neutral-200 bg-white shadow-sm">
-          <h3 className="border-b border-neutral-100 px-4 py-3 text-sm font-medium text-neutral-700">Team</h3>
+        <div className={`rounded-2xl border shadow-sm ${theme.surfaceBorder} ${theme.surfaceBg}`}>
+          <h3 className={`border-b px-4 py-3 text-sm font-medium ${theme.surfaceBorder} ${theme.textPrimary}`}>Team</h3>
           {teamRows.length === 0 ? (
             <EmptyChart />
           ) : (

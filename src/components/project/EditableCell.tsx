@@ -7,14 +7,17 @@ import { ColumnBadge } from "./ColumnBadge";
 import { Popover } from "./Popover";
 import { TextEditModal } from "./TextEditModal";
 import type { CellValue } from "./types";
+import { THEMES, type ThemeTokens } from "@/lib/theme";
 
 export function EditableCell({
   column,
   value,
+  theme = THEMES.neutral,
   onSave,
 }: {
   column: Column;
   value: CellValue;
+  theme?: ThemeTokens;
   onSave: (value: CellValue) => void;
 }) {
   const [editing, setEditing] = useState(false);
@@ -248,17 +251,18 @@ export function EditableCell({
   // text (default) — opens a modal for comfortable reading/editing of longer content
   return (
     <>
-      <button onClick={() => setEditing(true)} className="flex h-full w-full items-center px-3 py-2 text-left text-sm">
+      <button onClick={() => setEditing(true)} className={`flex h-full w-full items-center px-3 py-2 text-left text-sm ${theme.textPrimary}`}>
         {value ? (
           <span className="truncate">{String(value)}</span>
         ) : (
-          <span className="text-neutral-300">—</span>
+          <span className="text-neutral-400">—</span>
         )}
       </button>
       {editing && (
         <TextEditModal
           label={column.label}
           value={String(value ?? "")}
+          theme={theme}
           onSave={(v) => commit(v || null)}
           onClose={() => setEditing(false)}
         />

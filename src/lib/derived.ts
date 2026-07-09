@@ -44,8 +44,8 @@ export function computeHealth(
 }
 
 export const HEALTH_COLORS: Record<Health, string> = {
-  Done: "bg-green-100 text-green-700",
-  "No due date": "bg-neutral-100 text-neutral-500",
-  Overdue: "bg-red-100 text-red-700",
-  "On Track": "bg-blue-100 text-blue-700",
+  Done: "bg-green-600 text-white",
+  "No due date": "bg-neutral-200 text-neutral-600",
+  Overdue: "bg-red-600 text-white",
+  "On Track": "bg-blue-600 text-white",
 };

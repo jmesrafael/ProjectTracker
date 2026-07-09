@@ -57,7 +57,13 @@ export async function createProject(input: {
 
 export async function updateProject(
   id: string,
-  data: Partial<{ name: string; description: string; pinned: boolean; kanbanCardFields: string[] | null }>
+  data: Partial<{
+    name: string;
+    description: string;
+    pinned: boolean;
+    kanbanCardFields: string[] | null;
+    theme: "neutral" | "green" | "blue" | "dark";
+  }>
 ) {
   await db
     .update(projects)
@@ -204,6 +210,13 @@ export async function updateTask(
   await db.update(projects).set({ updatedAt: ts }).where(eq(projects.id, task.projectId));
   revalidatePath(`/projects/${task.projectId}`);
   revalidatePath("/");
+}
+
+export async function reorderTasks(projectId: string, orderedIds: string[]) {
+  await Promise.all(
+    orderedIds.map((id, index) => db.update(tasks).set({ order: index }).where(eq(tasks.id, id)))
+  );
+  revalidatePath(`/projects/${projectId}`);
 }
 
 export async function moveTaskGroup(id: string, groupName: string) {

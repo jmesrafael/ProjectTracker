@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { columns, projects, tasks } from "@/lib/db/schema";
 import type { Column, Project, Task } from "@/lib/db/schema";
@@ -28,7 +28,7 @@ export async function getColumnsForProject(projectId: string): Promise<Column[]>
 }
 
 export async function getTasksForProject(projectId: string): Promise<Task[]> {
-  return db.select().from(tasks).where(eq(tasks.projectId, projectId));
+  return db.select().from(tasks).where(eq(tasks.projectId, projectId)).orderBy(asc(tasks.order));
 }
 
 export type ProjectSummary = {

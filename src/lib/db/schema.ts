@@ -7,6 +7,7 @@ export const projects = sqliteTable("projects", {
   pinned: integer("pinned", { mode: "boolean" }).notNull().default(false),
   groups: text("groups", { mode: "json" }).$type<string[]>().notNull().default(["To-Do"]),
   kanbanCardFields: text("kanban_card_fields", { mode: "json" }).$type<string[] | null>(),
+  theme: text("theme").$type<"neutral" | "green" | "blue" | "dark">().notNull().default("neutral"),
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 });

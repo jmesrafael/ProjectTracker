@@ -64,7 +64,7 @@ export default function LoginPage() {
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-900">
             <Lock className="h-5 w-5 text-white" />
           </div>
-          <h1 className="text-lg font-semibold text-neutral-900">Project Tracker</h1>
+          <h1 className="text-lg font-semibold text-neutral-900">Prowgress</h1>
           <p className="text-sm text-neutral-500">Enter the passcode to continue</p>
         </div>
         <Suspense fallback={null}>

@@ -10,11 +10,14 @@ import { STATUS_KEY, DUE_DATE_KEY } from "@/lib/template";
 import { deleteTask, duplicateTask, updateTask } from "@/lib/actions";
 import type { CellValue } from "./types";
 import { useNotifications } from "@/components/notifications/NotificationsProvider";
+import { THEMES, type ThemeTokens } from "@/lib/theme";
 
 export function TaskRow({
   task,
   columns,
+  columnWidths,
   projectName,
+  theme = THEMES.neutral,
   selected,
   onToggleSelect,
   onLocalUpdate,
@@ -23,7 +26,9 @@ export function TaskRow({
 }: {
   task: Task;
   columns: Column[];
+  columnWidths: Record<string, number>;
   projectName: string;
+  theme?: ThemeTokens;
   selected: boolean;
   onToggleSelect: (taskId: string) => void;
   onLocalUpdate: (taskId: string, values: Record<string, CellValue>) => void;
@@ -83,10 +88,15 @@ export function TaskRow({
         />
       </div>
       {columns.map((col) => (
-        <div key={col.id} className="w-44 shrink-0 border-r border-neutral-100 last:border-r-0">
+        <div
+          key={col.id}
+          style={{ width: columnWidths[col.key] }}
+          className="shrink-0 border-r border-neutral-100 last:border-r-0"
+        >
           <EditableCell
             column={col}
             value={task.values?.[col.key] ?? null}
+            theme={theme}
             onSave={(v) => handleSave(col.key, v)}
           />
         </div>

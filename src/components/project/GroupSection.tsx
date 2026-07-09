@@ -7,6 +7,7 @@ import type { Column, Task } from "@/lib/db/schema";
 import { TaskRow } from "./TaskRow";
 import { createTask, deleteGroup, renameGroup } from "@/lib/actions";
 import type { CellValue } from "./types";
+import { THEMES, type ThemeTokens } from "@/lib/theme";
 
 export function GroupSection({
   projectId,
@@ -14,6 +15,8 @@ export function GroupSection({
   groupName,
   tasks,
   columns,
+  columnWidths,
+  theme = THEMES.neutral,
   selected,
   onToggleSelect,
   onLocalUpdate,
@@ -28,6 +31,8 @@ export function GroupSection({
   groupName: string;
   tasks: Task[];
   columns: Column[];
+  columnWidths: Record<string, number>;
+  theme?: ThemeTokens;
   selected: Set<string>;
   onToggleSelect: (taskId: string) => void;
   onLocalUpdate: (taskId: string, values: Record<string, CellValue>) => void;
@@ -136,7 +141,9 @@ export function GroupSection({
               key={task.id}
               task={task}
               columns={columns}
+              columnWidths={columnWidths}
               projectName={projectName}
+              theme={theme}
               selected={selected.has(task.id)}
               onToggleSelect={onToggleSelect}
               onLocalUpdate={onLocalUpdate}

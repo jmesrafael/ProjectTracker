@@ -29,9 +29,9 @@ export function Sidebar({ pinnedProjects }: { pinnedProjects: PinnedProject[] })
     <div className="flex h-full flex-col bg-neutral-900 text-neutral-300">
       <div className="flex items-center gap-2 px-5 py-5">
         <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-sm font-semibold text-white">
-          PT
+          P
         </div>
-        <span className="text-sm font-semibold text-white">Project Tracker</span>
+        <span className="text-sm font-semibold text-white">Prowgress</span>
       </div>
 
       <nav className="flex flex-col gap-0.5 px-3">
@@ -106,7 +106,7 @@ export function Sidebar({ pinnedProjects }: { pinnedProjects: PinnedProject[] })
           <button onClick={() => setMobileOpen(true)} className="text-neutral-600">
             <Menu className="h-5 w-5" />
           </button>
-          <span className="text-sm font-semibold text-neutral-900">Project Tracker</span>
+          <span className="text-sm font-semibold text-neutral-900">Prowgress</span>
         </div>
         <NotificationBell />
       </div>

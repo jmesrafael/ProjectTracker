@@ -8,23 +8,23 @@ export type TemplateColumn = {
 };
 
 export const STATUS_OPTIONS: SelectOption[] = [
-  { value: "not_started", label: "Not Started", color: "bg-neutral-200 text-neutral-700" },
-  { value: "working_on_it", label: "Working on it", color: "bg-orange-100 text-orange-700" },
-  { value: "done", label: "Done", color: "bg-green-100 text-green-700" },
-  { value: "blocked", label: "Blocked", color: "bg-red-100 text-red-700" },
-  { value: "on_hold", label: "On Hold", color: "bg-yellow-100 text-yellow-700" },
+  { value: "not_started", label: "Not Started", color: "bg-neutral-500 text-white" },
+  { value: "working_on_it", label: "Working on it", color: "bg-orange-500 text-white" },
+  { value: "done", label: "Done", color: "bg-green-600 text-white" },
+  { value: "blocked", label: "Blocked", color: "bg-red-600 text-white" },
+  { value: "on_hold", label: "On Hold", color: "bg-yellow-400 text-yellow-950" },
 ];
 
 export const PRIORITY_OPTIONS: SelectOption[] = [
-  { value: "low", label: "Low", color: "bg-blue-100 text-blue-700" },
-  { value: "medium", label: "Medium", color: "bg-orange-100 text-orange-700" },
-  { value: "high", label: "High", color: "bg-red-100 text-red-700" },
+  { value: "low", label: "Low", color: "bg-blue-600 text-white" },
+  { value: "medium", label: "Medium", color: "bg-orange-500 text-white" },
+  { value: "high", label: "High", color: "bg-red-600 text-white" },
 ];
 
 export const ASSIGNEE_OPTIONS: SelectOption[] = [
-  { value: "AM", label: "AM", color: "bg-purple-100 text-purple-700" },
-  { value: "AD", label: "AD", color: "bg-teal-100 text-teal-700" },
-  { value: "JR", label: "JR", color: "bg-pink-100 text-pink-700" },
+  { value: "AM", label: "AM", color: "bg-purple-600 text-white" },
+  { value: "AD", label: "AD", color: "bg-teal-600 text-white" },
+  { value: "JR", label: "JR", color: "bg-pink-600 text-white" },
 ];
 
 // Backwards-compat alias (older code / data referenced "OWNER_OPTIONS").
