@@ -1,0 +1,1 @@
+ALTER TABLE `projects` ADD `kanban_card_fields` text;

@@ -1,0 +1,1 @@
+ALTER TABLE `projects` ADD `groups` text DEFAULT '["To-Do"]' NOT NULL;

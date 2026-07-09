@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1783556198592,
+      "tag": "0000_exotic_kabuki",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1783556293593,
+      "tag": "0001_cool_shinko_yamashiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1783562275877,
+      "tag": "0002_fair_celestials",
+      "breakpoints": true
+    }
+  ]
+}
